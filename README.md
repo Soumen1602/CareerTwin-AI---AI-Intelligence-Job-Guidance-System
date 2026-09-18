@@ -171,7 +171,7 @@ pytest tests/ -v
 
 ## 👨‍💻 Author
 
-**Soumendra Kumar Sahoo**  
+**Soumendra Brahmapada**  
 [![GitHub](https://img.shields.io/badge/GitHub-Soumen1602-181717?style=flat-square&logo=github)](https://github.com/Soumen1602)
 
 ---
