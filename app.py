@@ -91,6 +91,9 @@ with st.sidebar:
     st.markdown("---")
     uploaded_file = st.file_uploader("📄 Upload Resume", type=["pdf", "docx"])
     st.markdown("---")
+    from api_client import is_backend_online
+    if is_backend_online(): st.success("FastAPI REST Backend (Port 8000)", icon="⚡")
+    else: st.info("Standalone Mode (In-Process)", icon="⚡")
     if gemini_ok(): st.success("Gemini AI Connected", icon="🤖")
     else: st.info("Add GEMINI_API_KEY in .env", icon="🤖")
 

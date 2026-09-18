@@ -1,38 +1,37 @@
-import json
-import hashlib
-import os
+# -*- coding: utf-8 -*-
+"""
+Authentication & Session Management Module — CareerTwinAI
+Secured with salted bcrypt password hashing and relational SQLite/SQLAlchemy ORM.
+"""
+
 from datetime import datetime
-from pathlib import Path
-
 import streamlit as st
+import bcrypt
 
-DB_DIR = Path("database")
-USERS_FILE = DB_DIR / "users.json"
-USER_DATA_DIR = DB_DIR / "user_data"
-
-
-def _ensure_dirs():
-    DB_DIR.mkdir(exist_ok=True)
-    USER_DATA_DIR.mkdir(exist_ok=True)
-    if not USERS_FILE.exists():
-        USERS_FILE.write_text("{}")
+from backend.database.session import init_db, SessionLocal
+from backend.database.models import User, AnalysisHistory
 
 
-def _hash_pw(password: str) -> str:
-    return hashlib.sha256(password.encode()).hexdigest()
+def hash_password(password: str) -> str:
+    """Hash raw password with salted bcrypt algorithm."""
+    pwd_bytes = password.encode("utf-8")[:72]  # Cap at bcrypt 72 byte limit
+    salt = bcrypt.gensalt()
+    return bcrypt.hashpw(pwd_bytes, salt).decode("utf-8")
 
 
-def _load_users() -> dict:
-    _ensure_dirs()
-    return json.loads(USERS_FILE.read_text())
-
-
-def _save_users(users: dict):
-    _ensure_dirs()
-    USERS_FILE.write_text(json.dumps(users, indent=2))
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    """Verify raw password against stored bcrypt hash."""
+    try:
+        pwd_bytes = plain_password.encode("utf-8")[:72]
+        hash_bytes = hashed_password.encode("utf-8")
+        return bcrypt.checkpw(pwd_bytes, hash_bytes)
+    except Exception:
+        return False
 
 
 def init_auth():
+    """Initialize Streamlit session state and database tables."""
+    init_db()
     defaults = {"authenticated": False, "username": None}
     for k, v in defaults.items():
         if k not in st.session_state:
@@ -40,19 +39,63 @@ def init_auth():
 
 
 def is_authenticated() -> bool:
+    """Check if session is currently authenticated."""
     return st.session_state.get("authenticated", False)
 
 
-def get_current_user():
+def get_current_user() -> str:
+    """Get currently logged in username."""
     return st.session_state.get("username")
 
 
 def logout():
+    """Clear user authentication session state."""
     st.session_state["authenticated"] = False
     st.session_state["username"] = None
 
 
+def register_user(username: str, password: str) -> tuple[bool, str]:
+    """Register a new user in the database."""
+    username_clean = username.strip()
+    if not username_clean or not password:
+        return False, "Username and password are required."
+
+    db = SessionLocal()
+    try:
+        existing = db.query(User).filter(User.username == username_clean).first()
+        if existing:
+            return False, "Username already exists."
+
+        hashed_pw = hash_password(password)
+        new_user = User(username=username_clean, password_hash=hashed_pw)
+        db.add(new_user)
+        db.commit()
+        return True, "Account created successfully!"
+    except Exception as e:
+        db.rollback()
+        return False, f"Registration failed: {str(e)}"
+    finally:
+        db.close()
+
+
+def authenticate_user(username: str, password: str) -> bool:
+    """Verify user login credentials against database."""
+    username_clean = username.strip()
+    if not username_clean or not password:
+        return False
+
+    db = SessionLocal()
+    try:
+        user = db.query(User).filter(User.username == username_clean).first()
+        if user and verify_password(password, user.password_hash):
+            return True
+        return False
+    finally:
+        db.close()
+
+
 def show_login_page() -> bool:
+    """Render Login / Signup forms in Streamlit UI."""
     if is_authenticated():
         return True
 
@@ -68,10 +111,9 @@ def show_login_page() -> bool:
                 user = st.text_input("Username")
                 pw = st.text_input("Password", type="password")
                 if st.form_submit_button("Login", use_container_width=True):
-                    users = _load_users()
-                    if user in users and users[user] == _hash_pw(pw):
+                    if authenticate_user(user, pw):
                         st.session_state["authenticated"] = True
-                        st.session_state["username"] = user
+                        st.session_state["username"] = user.strip()
                         st.rerun()
                     else:
                         st.error("Invalid username or password.")
@@ -82,34 +124,72 @@ def show_login_page() -> bool:
                 new_pw = st.text_input("Choose a password", type="password")
                 confirm_pw = st.text_input("Confirm password", type="password")
                 if st.form_submit_button("Sign Up", use_container_width=True):
-                    if not new_user or not new_pw:
-                        st.error("Username and password are required.")
-                    elif new_pw != confirm_pw:
+                    if new_pw != confirm_pw:
                         st.error("Passwords do not match.")
                     else:
-                        users = _load_users()
-                        if new_user in users:
-                            st.error("Username already exists.")
+                        success, msg = register_user(new_user, new_pw)
+                        if success:
+                            st.success(msg)
                         else:
-                            users[new_user] = _hash_pw(new_pw)
-                            _save_users(users)
-                            st.success("Account created! Please log in.")
+                            st.error(msg)
 
     return is_authenticated()
 
 
 def save_analysis(username: str, analysis_data: dict):
-    _ensure_dirs()
-    path = USER_DATA_DIR / f"{username}.json"
-    history = json.loads(path.read_text()) if path.exists() else []
-    analysis_data["timestamp"] = datetime.now().isoformat()
-    history.append(analysis_data)
-    path.write_text(json.dumps(history, indent=2))
+    """Save resume analysis record to relational database."""
+    if not username:
+        return
+
+    db = SessionLocal()
+    try:
+        user = db.query(User).filter(User.username == username).first()
+        if not user:
+            return
+
+        record = AnalysisHistory(
+            user_id=user.id,
+            filename=analysis_data.get("filename", "resume.pdf"),
+            ats_score=int(analysis_data.get("ats_score", 0)),
+            grade=str(analysis_data.get("grade", "B")),
+            skills_count=int(analysis_data.get("skills_count", 0)),
+            created_at=datetime.utcnow()
+        )
+        db.add(record)
+        db.commit()
+    except Exception:
+        db.rollback()
+    finally:
+        db.close()
 
 
 def get_history(username: str) -> list:
-    _ensure_dirs()
-    path = USER_DATA_DIR / f"{username}.json"
-    if not path.exists():
+    """Retrieve user's analysis history from relational database."""
+    if not username:
         return []
-    return json.loads(path.read_text())
+
+    db = SessionLocal()
+    try:
+        user = db.query(User).filter(User.username == username).first()
+        if not user:
+            return []
+
+        history_records = (
+            db.query(AnalysisHistory)
+            .filter(AnalysisHistory.user_id == user.id)
+            .order_by(AnalysisHistory.created_at.desc())
+            .all()
+        )
+
+        return [
+            {
+                "filename": r.filename,
+                "date": r.created_at.strftime("%Y-%m-%d %H:%M"),
+                "ats_score": r.ats_score,
+                "grade": r.grade,
+                "skills_count": r.skills_count
+            }
+            for r in history_records
+        ]
+    finally:
+        db.close()

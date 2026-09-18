@@ -30,9 +30,12 @@ desktop.ini
 # Streamlit
 .streamlit/secrets.toml
 
-# Database (user data - generated at runtime)
+# Database (user data & sqlite runtime - generated at runtime)
 database/users.json
 database/user_data/
+*.db
+*.sqlite
+database/careertwin.db
 
 # Test files
 test_resume.txt
@@ -40,6 +43,8 @@ test_resume.docx
 
 # Large model files
 *.pkl
+!database/jobs_with_embeddings.pkl
+!database/salary_model.pkl
 
 # Logs
 *.log

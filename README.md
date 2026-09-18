@@ -1,44 +1,72 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/FastAPI-0.110+-009688?style=for-the-badge&logo=fastapi&logoColor=white"/>
   <img src="https://img.shields.io/badge/Streamlit-1.45+-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white"/>
   <img src="https://img.shields.io/badge/Sentence--Transformers-3.0-orange?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/XGBoost-Ensemble-blue?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Gemini_AI-Flash-4285F4?style=for-the-badge&logo=google&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Plotly-5.0+-3F4F75?style=for-the-badge&logo=plotly&logoColor=white"/>
+  <img src="https://img.shields.io/badge/XGBoost-Regressor-blue?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/SQLAlchemy-ORM-red?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Pytest-Suite-green?style=for-the-badge&logo=pytest&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
 </p>
 
 <h1 align="center">🧬 CareerTwinAI</h1>
-<h3 align="center">AI-Powered Career Intelligence & Job Guidance System</h3>
+<h3 align="center">Production-Grade AI Career Intelligence & Job Guidance Platform</h3>
 
 <p align="center">
-  <i>An end-to-end AI platform that analyzes resumes using NLP, transformer embeddings, and gradient boosting to deliver real-time job matching, ATS scoring, salary prediction, interview preparation, and personalized career guidance.</i>
+  <i>An enterprise-ready, decoupled full-stack AI platform that parses resumes, executes 384-dim Sentence-Transformer semantic job matching, runs ML gradient boosting salary predictions, evaluates 7-dimension ATS compliance, and delivers generative AI career coaching via FastAPI microservices and Streamlit UI clients.</i>
 </p>
 
 ---
 
-## 🚀 Live Demo
+## 🚀 Quick Launch
 
-```
+### Option A: Local Development
+```bash
+# 1. Clone Repository
+git clone https://github.com/Soumen1602/CareerTwin-AI---AI-Intelligence-Job-Guidance-System.git
+cd CareerTwin-AI---AI-Intelligence-Job-Guidance-System
+
+# 2. Virtual Environment Setup
+python -m venv venv
+venv\Scripts\activate          # Windows
+# source venv/bin/activate     # macOS/Linux
+
+# 3. Install Dependencies
+pip install -r requirements.txt
+
+# 4. Generate Job Embeddings & Train Salary Model
+python create_embeddings.py
+python train_salary_model.py
+
+# 5. Launch FastAPI Backend Service (Port 8000)
+uvicorn backend.api.main:app --reload --port 8000
+
+# 6. Launch Streamlit Frontend Client (Port 8501)
 streamlit run app.py
 ```
 
-> **Local URL:** `http://localhost:8501`
+### Option B: Docker Containers
+```bash
+docker-compose up --build
+```
+> **FastAPI Docs:** `http://localhost:8000/docs`  
+> **Streamlit UI:** `http://localhost:8501`
 
 ---
 
-## ✨ Key Features
+## ✨ Key Platform Features
 
-| # | Feature | Tech Used | Description |
-|---|---------|-----------|-------------|
-| 1 | 🎯 **Semantic Job Matching** | Sentence-Transformers (`all-MiniLM-L6-v2`) | Multi-factor matching (50% semantic + 30% skill + 20% experience) across 93+ real-world roles |
-| 2 | 📋 **ATS Compatibility Scoring** | Custom NLP Pipeline | 7-dimension ATS analysis with section detection, keyword density, and formatting checks |
-| 3 | 💰 **Salary Prediction** | XGBoost + LightGBM Ensemble | Predicts salary range based on skills, experience, and industry with feature importance breakdown |
-| 4 | ✏️ **Bullet Point Analyzer** | STAR Format Engine | Detects weak resume bullets, suggests quantified improvements with impact scoring |
-| 5 | 🎤 **Interview Question Generator** | Skill-Matched Q&A | 80+ personalized questions with smart answers, matched to YOUR skills and target role |
-| 6 | 🧭 **Career Path Recommendations** | Weighted Scoring | 20+ career paths with growth trajectories, salary data, and learning roadmaps |
-| 7 | 📈 **Market Trends 2026** | Industry Data | Top 15 trending skills with demand index and YoY growth analysis |
-| 8 | 🤖 **Gemini AI Analysis** | Google Gemini Flash | AI-powered resume quality review, career advice, and improvement suggestions |
-| 9 | 🔐 **Authentication** | Session-based Auth | Login/signup with analysis history tracking — SaaS-grade user experience |
+| # | Feature | Architectural Layer | Tech Stack | Description |
+|---|---------|---------------------|------------|-------------|
+| 1 | 🎯 **Semantic Job Matching** | Core NLP Engine | Sentence-Transformers (`all-MiniLM-L6-v2`) | Multi-factor weighted match (50% semantic + 30% skill + 20% experience fit) across 93+ roles |
+| 2 | 💰 **ML Salary Prediction** | Trained ML Pipeline | XGBoost + LightGBM Regressors | Trained gradient boosting model predicting salary range with feature importance breakdown |
+| 3 | 📋 **ATS Compatibility Engine** | Analytical Pipeline | Custom Rule Engine + Regex | 7-dimension ATS compatibility evaluation with section detection and keyword density |
+| 4 | ✏️ **STAR Bullet Point Analyzer** | NLP & Rule Engine | Regex + STAR Heuristics | Identifies weak verbs, passive voice, missing metrics, and provides automated bullet rewrites |
+| 5 | 🎤 **Interview Question Generator** | Q&A Engine | Skill-Matched Question Bank | Personalized technical, behavioral, and situational questions paired with structured smart answers |
+| 6 | 🤖 **Gemini AI Coaching** | External LLM API | Google Gemini 2.0 Flash | AI qualitative resume review, strengths/weaknesses breakdown, and career guidance |
+| 7 | 🗄️ **Relational Persistence** | Database & ORM | SQLite + SQLAlchemy | User authentication (bcrypt salted passwords) and analysis history tracking |
+| 8 | ⚡ **REST API Microservice** | API Layer | FastAPI + Pydantic | OpenAPI-documented REST endpoints (`/api/v1/parse`, `/api/v1/match`, `/api/v1/ats`) |
+| 9 | 🧪 **Automated Testing** | Quality Assurance | Pytest + HTTPX | Comprehensive unit and API integration test suite |
 
 ---
 
@@ -47,168 +75,107 @@ streamlit run app.py
 ```
 CareerTwinAI/
 │
-├── app.py                          # Main Streamlit application (7-tab premium UI)
-├── ui_components.py                # Reusable UI components (gauges, cards, tags)
-├── create_embeddings.py            # Job embedding generator script
-├── requirements.txt                # Python dependencies
-├── .env.example                    # Environment variable template
-├── .gitignore                      # Git ignore rules
+├── app.py                          # Streamlit Frontend Application Client
+├── ui_components.py                # Reusable UI Glassmorphism & Metric Components
+├── create_embeddings.py            # Precomputes 384-dim job role vector embeddings
+├── train_salary_model.py           # Trains & serializes real XGBoost salary regressor
+├── requirements.txt                # Enterprise Python Dependencies
+├── Dockerfile.backend              # Docker build file for FastAPI service
+├── Dockerfile.frontend             # Docker build file for Streamlit frontend
+├── docker-compose.yml              # Multi-container orchestration specification
+├── .env.example                    # Environment variable configuration template
+├── .gitignore                      # Workspace Git Exclusion Rules
 │
 ├── .streamlit/
-│   └── config.toml                 # Emerald/cyan dark theme configuration
+│   └── config.toml                 # Dark Emerald/Cyan UI Theme Configuration
 │
 ├── backend/
-│   ├── __init__.py                 # Package initialization
-│   ├── parser.py                   # PDF/DOCX text extraction + section detection
-│   ├── ner_extractor.py            # Named Entity Recognition (contact, education, exp)
-│   ├── skill_extractor.py          # 300+ skill taxonomy with alias resolution
-│   ├── embedding_engine.py         # Sentence-Transformer embeddings (all-MiniLM-L6-v2)
-│   ├── similarity_engine.py        # Multi-factor weighted job matching engine
-│   ├── jd_matcher.py               # Resume vs Job Description comparison
-│   ├── resume_strength.py          # 6-dimension resume quality scoring
+│   ├── api/                        # Decoupled REST API (FastAPI)
+│   │   ├── main.py                 # FastAPI application entrypoint & middleware
+│   │   ├── schemas.py              # Pydantic request/response validation schemas
+│   │   └── routers/                # Endpoint controllers (/match, /ats, /salary, /auth)
+│   │
+│   ├── database/                   # Database & ORM Layer
+│   │   ├── session.py              # SQLAlchemy database engine connection
+│   │   └── models.py               # ORM Database Models (User, AnalysisHistory)
+│   │
+│   ├── parser.py                   # PDF/DOCX text extraction & section parser
+│   ├── ner_extractor.py            # Regex Named Entity Recognition (contact, exp, degree)
+│   ├── skill_extractor.py          # 300+ skill taxonomy & alias resolution engine
+│   ├── embedding_engine.py         # Sentence-Transformer (all-MiniLM-L6-v2) vectorizer
+│   ├── similarity_engine.py        # Multi-factor job matching scoring algorithm
+│   ├── jd_matcher.py               # Resume vs Custom Job Description matcher
+│   ├── resume_strength.py          # 6-dimension quality grade calculator
 │   ├── scoring_engine.py           # 7-dimension ATS compatibility engine
-│   ├── salary_predictor.py         # XGBoost + LightGBM salary prediction
-│   ├── career_recommender.py       # Career path recommendations (20+ paths)
-│   ├── learning_roadmap.py         # Dynamic learning roadmap generation
-│   ├── interview_generator.py      # AI interview question generator with answers
-│   ├── bullet_improver.py          # STAR format bullet point analyzer
-│   ├── market_insights.py          # 2026 market trends and industry data
-│   ├── gemini_analyzer.py          # Google Gemini AI integration
-│   └── auth.py                     # Authentication & user session management
+│   ├── salary_predictor.py         # Trained XGBoost model inference module
+│   ├── career_recommender.py       # Weighted career path trajectory recommender
+│   ├── learning_roadmap.py         # Skill-gap learning roadmap generator
+│   ├── interview_generator.py      # Personalized Q&A generator with smart answers
+│   ├── bullet_improver.py          # STAR format bullet analyzer & rewrite engine
+│   ├── market_insights.py          # 2026 market trends data
+│   ├── gemini_analyzer.py          # Google Gemini 2.0 Flash integration & fallbacks
+│   └── auth.py                     # Bcrypt salted password & user session handling
+│
+├── tests/                          # Automated Testing Suite (Pytest)
+│   ├── test_parser.py              # Unit tests for text parsing & section detection
+│   ├── test_similarity.py          # Unit tests for embedding vector match calculation
+│   ├── test_salary.py              # Unit tests for XGBoost salary model inference
+│   └── test_api.py                 # Integration tests for FastAPI endpoints
 │
 └── database/
-    └── jobs.csv                    # 93 real-world job roles across 11 categories
+    ├── jobs.csv                    # Dataset of 93 real-world job roles across 11 categories
+    ├── jobs_with_embeddings.pkl    # Precomputed job embedding matrix
+    └── salary_model.pkl            # Trained XGBoost regressor model pickle
 ```
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Tech Stack Matrix
 
 | Layer | Technology | Purpose |
 |-------|-----------|---------|
-| **Frontend** | Streamlit + Custom CSS | Premium glassmorphism UI with emerald/cyan theme |
-| **NLP/Embeddings** | Sentence-Transformers (`all-MiniLM-L6-v2`) | 384-dim semantic embeddings for job matching |
-| **ML Models** | XGBoost, LightGBM (Ensemble) | Salary prediction with feature importance |
-| **AI/LLM** | Google Gemini Flash API | Resume quality analysis and career advice |
-| **NER** | Regex + Pattern Matching | Contact, education, experience, certification extraction |
-| **Data Processing** | Pandas, NumPy, scikit-learn | Data pipeline and similarity computation |
-| **Document Parsing** | pdfplumber, python-docx | PDF and DOCX text extraction |
-| **Visualization** | Plotly | Interactive radar charts, bar charts, gauges |
-| **Auth** | SHA-256 + Session State | Secure login/signup with history tracking |
+| **Frontend Client** | Streamlit + Custom CSS + Plotly | Glassmorphism dashboard UI rendering charts and analytics |
+| **Backend Service** | FastAPI + Uvicorn + Pydantic | Asynchronous REST API microservice with request validation |
+| **Database & Security** | SQLAlchemy + SQLite + Bcrypt | Relational persistence and salted password authentication |
+| **NLP & Vectors** | Sentence-Transformers (`all-MiniLM-L6-v2`) | 384-dimensional dense semantic text embeddings |
+| **Machine Learning** | XGBoost + LightGBM + scikit-learn | Trained gradient boosting model for salary inference |
+| **Generative AI** | Google Gemini 2.0 Flash API | LLM resume quality review and career advice |
+| **Document Parsing** | pdfplumber + python-docx | Text extraction from PDF and DOCX files |
+| **Quality Assurance** | Pytest + HTTPX | Automated unit testing and REST API integration tests |
+| **DevOps** | Docker + Docker Compose | Containerization and multi-service deployment |
 
 ---
 
-## 📊 Matching Algorithm
-
-The job matching engine uses a **multi-factor weighted scoring** approach:
+## 📊 Matching Algorithm Formula
 
 ```
-Final Score = 0.50 × Semantic Similarity + 0.30 × Skill Match + 0.20 × Experience Fit
+Final Match Score = 0.50 × Semantic Similarity + 0.30 × Skill Overlap + 0.20 × Experience Fit
 ```
 
 | Component | Method | Weight |
 |-----------|--------|--------|
-| **Semantic Similarity** | Cosine similarity between resume and job embeddings | 50% |
-| **Skill Match** | Overlap ratio between extracted skills and job requirements | 30% |
-| **Experience Fit** | Gaussian fit between candidate years and job level | 20% |
+| **Semantic Similarity** | Cosine similarity between 384-dim resume & job embeddings | 50% |
+| **Skill Match** | Overlap ratio between extracted resume skills & job requirements | 30% |
+| **Experience Fit** | Scaled ratio of candidate experience years to job level | 20% |
 
 ---
 
-## 🚀 Quick Start
+## 🧪 Testing & Verification
 
-### 1. Clone the Repository
+Run the automated test suite with Pytest:
 ```bash
-git clone https://github.com/Soumen1602/CareerTwin-AI---AI-Intelligence-Job-Guidance-System.git
-cd CareerTwin-AI---AI-Intelligence-Job-Guidance-System
+pytest tests/ -v
 ```
-
-### 2. Create Virtual Environment
-```bash
-python -m venv venv
-venv\Scripts\activate          # Windows
-# source venv/bin/activate     # macOS/Linux
-```
-
-### 3. Install Dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Generate Job Embeddings
-```bash
-python create_embeddings.py
-```
-
-### 5. (Optional) Configure Gemini AI
-```bash
-copy .env.example .env
-# Add your free API key from https://aistudio.google.com/
-```
-
-### 6. Run the Application
-```bash
-streamlit run app.py
-```
-
-> App will be available at `http://localhost:8501`
-
----
-
-## 📦 Dependencies
-
-```
-streamlit>=1.45.0
-pandas>=2.0.0
-numpy>=1.24.0
-scikit-learn>=1.3.0
-sentence-transformers>=3.0.0
-pdfplumber>=0.10.0
-python-docx>=1.0.0
-plotly>=5.18.0
-google-generativeai>=0.8.0
-python-dotenv>=1.0.0
-```
-
----
-
-## 🔑 Environment Variables
-
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `GEMINI_API_KEY` | Optional | Google Gemini API key for AI features. Free at [aistudio.google.com](https://aistudio.google.com/) |
-
-> The app works fully without the API key — AI features gracefully fall back to offline mode.
-
----
-
-## 🧪 How It Works
-
-1. **Upload Resume** → PDF/DOCX parsed and text extracted
-2. **Skill Extraction** → 300+ skill taxonomy with alias resolution identifies technical skills
-3. **Profile Building** → NER extracts contact info, education, experience, certifications
-4. **Job Matching** → Semantic embeddings + skill overlap + experience fit scored against 93 jobs
-5. **ATS Scoring** → 7-dimension compatibility analysis against ATS standards
-6. **Salary Prediction** → XGBoost ensemble predicts salary range with feature importance
-7. **Bullet Analysis** → STAR format scoring with improvement suggestions
-8. **Interview Prep** → Skill-matched questions with smart answers generated
-9. **Career Guidance** → 20+ career paths with learning roadmaps
 
 ---
 
 ## 👨‍💻 Author
 
-**Soumendra Kumar Sahoo**
-
+**Soumendra Kumar Sahoo**  
 [![GitHub](https://img.shields.io/badge/GitHub-Soumen1602-181717?style=flat-square&logo=github)](https://github.com/Soumen1602)
 
 ---
 
 ## 📄 License
 
-This project is for educational and portfolio purposes.
-
----
-
-<p align="center">
-  <b>Built with ❤️ using Python, Streamlit, Sentence-Transformers, XGBoost, and Google Gemini AI</b>
-</p>
+Educational and portfolio release under MIT License.
